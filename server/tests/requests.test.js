@@ -21,6 +21,18 @@ test('requires a valid unexpired session', async () => {
   }
 })
 
+test('a signed session with a malformed user ID is treated as signed out', async () => {
+  const token = jwt.sign({ sub: 'invalid-id' }, secret, { expiresIn: 60 })
+  const cookie = 'session=' + token
+  await request(app).get('/api/auth/me').set('Cookie', cookie).expect(401)
+  await request(app).get('/api/auth/session').set('Cookie', cookie).expect(200, { user: null })
+})
+
+test('sessions must have an expiration time', async () => {
+  const token = jwt.sign({ sub: '123456789012345678901234' }, secret)
+  await request(app).get('/api/auth/me').set('Cookie', 'session=' + token).expect(401)
+})
+
 test('rejects invalid input and other browser origins', async () => {
   const account = { email: 'reader@example.org', password: randomBytes(16).toString('hex') }
   await request(app).post('/api/auth/register').send({ ...account, name: ' ' }).expect(400)

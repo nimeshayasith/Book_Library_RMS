@@ -1,38 +1,30 @@
 import { randomBytes } from 'node:crypto'
-import { afterAll, beforeAll, expect, test } from 'vitest'
+import { beforeAll, expect, test } from 'vitest'
 import request from 'supertest'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
-import mongoose from 'mongoose'
-import { MongoMemoryReplSet } from 'mongodb-memory-server-core'
+import { useTestDatabase } from './database.js'
 import { createApp } from '../src/app.js'
 import { User } from '../src/models/User.js'
 
 const secret = randomBytes(32)
 const app = createApp(secret, 'http://localhost:5173')
 const account = { name: 'Reader', email: 'Reader@example.org', password: randomBytes(16).toString('hex') }
-let replica
+
+useTestDatabase('leaf_test')
 
 beforeAll(async () => {
-  // Only ever connect to the disposable server created by this suite.
-  replica = await MongoMemoryReplSet.create({ replSet: { count: 1 } })
-  await mongoose.connect(replica.getUri('leaf_test'))
   await User.init()
-}, 1800000)
-
-afterAll(async () => {
-  await mongoose.disconnect()
-  await replica?.stop()
 }, 30000)
 
 test('registration hashes the password, normalizes email and rejects duplicates', async () => {
   const agent = request.agent(app)
   const result = await agent.post('/api/auth/register').send(account).expect(201)
-  const user = await User.findOne().select('+passwordHash')
+  const user = await User.findById(result.body.id).select('+passwordHash')
   expect(result.body).toEqual({ id: user.id, name: account.name, email: 'reader@example.org' })
   expect(result.headers['set-cookie'][0]).toMatch(/HttpOnly.*SameSite=Lax/)
   expect(await bcrypt.compare(account.password, user.passwordHash)).toBe(true)
-  expect(await User.collection.findOne()).not.toHaveProperty('password')
+  expect(await User.collection.findOne({ _id: user._id })).not.toHaveProperty('password')
   await agent.get('/api/auth/me').expect(200, result.body)
   await agent.get('/api/auth/session').expect(200, { user: result.body })
   await agent.post('/api/auth/register').send({ ...account, email: result.body.email }).expect(409)

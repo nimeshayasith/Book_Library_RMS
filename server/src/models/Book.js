@@ -17,7 +17,11 @@ const bookSchema = new mongoose.Schema({
   formats: {
     type: [edition],
     required: true,
-    validate: entries => entries.length > 0 && new Set(entries.map(e => e.format)).size === entries.length,
+    // Each format has one stock count. Duplicate names would make a stock update ambiguous.
+    validate: entries => {
+      const names = entries.map(entry => entry.format)
+      return names.length > 0 && new Set(names).size === names.length
+    },
   },
 })
 

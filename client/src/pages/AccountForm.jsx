@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { request } from '../api/request'
 
 export default function AccountForm({ register, onSuccess }) {
+  const { state } = useLocation()
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
   const action = register ? 'Create account' : 'Log in'
@@ -32,7 +33,7 @@ export default function AccountForm({ register, onSuccess }) {
       {error && <p role="alert">{error}</p>}
       <button disabled={pending}>{pending ? 'Please wait…' : action}</button>
     </form>
-    <p>{register ? <>Already registered? <Link to="/login">Log in</Link></> :
-      <>New to Leaf Library? <Link to="/register">Create an account</Link></>}</p>
+    <p>{register ? <>Already registered? <Link to="/login" state={state}>Log in</Link></> :
+      <>New to Leaf Library? <Link to="/register" state={state}>Create an account</Link></>}</p>
   </section>
 }

@@ -1,7 +1,7 @@
-import { beforeAll, afterAll, expect, test } from 'vitest'
+import { beforeAll, expect, test } from 'vitest'
 import { readFile } from 'node:fs/promises'
 import mongoose from 'mongoose'
-import { MongoMemoryReplSet } from 'mongodb-memory-server-core'
+import { useTestDatabase } from './database.js'
 import request from 'supertest'
 import { createApp } from '../src/app.js'
 import { Book } from '../src/models/Book.js'
@@ -10,17 +10,11 @@ import { books } from '../seed/books.js'
 import { seedBooks, seedApp, coverPath } from '../seed/seed.js'
 
 const api = request(createApp('test', 'http://localhost:5173'))
-let replica
+
+useTestDatabase('catalog_test')
 
 beforeAll(async () => {
-  replica = await MongoMemoryReplSet.create({ replSet: { count: 1 } })
-  await mongoose.connect(replica.getUri('catalog_test'))
   expect(await seedBooks()).toBe(books.length)
-}, 1800000)
-
-afterAll(async () => {
-  await mongoose.disconnect()
-  await replica?.stop()
 }, 30000)
 
 test('repeat seed keeps the same books and cover bytes', async () => {
