@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="964" viewBox="0 0 1100 964" role="img" aria-labelledby="title desc">
+<title id="title">Leaf Library system architecture</title>
+<desc id="desc">The reader uses React. Vite forwards requests to Express. The server accesses MongoDB and sends receipts through SMTP. The seed script populates books and GridFS.</desc>
+<rect x="1" y="1" width="1098" height="962" rx="20" fill="#faf8f3" stroke="#e6e5dc" stroke-width="1.5"/>
+<path d="M1 4q8 -1 15 4 7 -5 15 -4v23q-8 -1 -15 3 -7 -4 -15 -3z M16 8v22" transform="translate(38 32)" stroke="#123d2a" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<text x="86" y="57" font-size="18" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">LEAF LIBRARY     /     01     SYSTEM ARCHITECTURE</text>
+<text x="36" y="114" font-size="42" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">Where each part of the app runs</text>
+<rect x="36" y="150" width="658" height="184" rx="16" fill="#eaf2e9" stroke="#cedad2" stroke-width="1.5"/>
+<path d="M1 3h30v24H1z M1 10h30 M6 6h1 M11 6h1 M11 18h10 M16 13v10" transform="translate(59 172)" stroke="#123d2a" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<text x="105" y="198" font-size="27" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">Browser   /   React</text>
+<text x="60" y="237" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Pages</text>
+<text x="215" y="237" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Catalog, account, cart and rental screens</text>
+<text x="60" y="274" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">localStorage</text>
+<text x="215" y="274" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Guest cart on this device</text>
+<text x="60" y="311" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Cookie</text>
+<text x="215" y="311" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Signed session token for the API</text>
+<path d="M97 344 L97 408" stroke="#123d2a" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#123d2a" transform="translate(97,408) rotate(90)"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#123d2a" transform="translate(97,344) rotate(270)"/>
+<text x="124" y="371" font-size="20" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Vite on port 5173 forwards /api requests</text>
+<text x="124" y="398" font-size="19" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Express returns JSON or a cover image.</text>
+<rect x="36" y="418" width="658" height="196" rx="16" fill="white" stroke="#cedad2" stroke-width="1.5"/>
+<path d="M2 2h28v11H2z M2 19h28v11H2z M7 8h2 M7 24h2 M16 8h9 M16 24h9" transform="translate(59 440)" stroke="#123d2a" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<text x="105" y="466" font-size="27" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">Backend   /   Node.js and Express</text>
+<text x="60" y="507" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Port 5000</text>
+<text x="215" y="507" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Routes select the code for each request.</text>
+<text x="60" y="547" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Middleware</text>
+<text x="215" y="547" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Checks the origin and verifies sessions.</text>
+<text x="60" y="587" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Services</text>
+<text x="215" y="587" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Check stock, calculate fees and save orders.</text>
+<path d="M97 624 L97 688" stroke="#123d2a" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#123d2a" transform="translate(97,688) rotate(90)"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#123d2a" transform="translate(97,624) rotate(270)"/>
+<text x="124" y="650" font-size="20" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Mongoose reads and writes records.</text>
+<text x="124" y="678" font-size="19" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">The MongoDB driver streams GridFS files.</text>
+<rect x="36" y="698" width="658" height="226" rx="16" fill="#eaf2f6" stroke="#cedad2" stroke-width="1.5"/>
+<path d="M2 7a14 5 0 1 0 28 0a14 5 0 1 0 -28 0 M2 7v18a14 5 0 0 0 28 0V7 M2 16a14 5 0 0 0 28 0" transform="translate(59 720)" stroke="#245775" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<text x="105" y="746" font-size="27" fill="#245775" font-weight="700" font-family="Georgia,serif" text-anchor="start">MongoDB   /   Replica set</text>
+<text x="60" y="788" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Users</text>
+<text x="215" y="788" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Accounts, password hashes and carts</text>
+<text x="60" y="824" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Books</text>
+<text x="215" y="824" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Descriptions, formats, stock and cover IDs</text>
+<text x="60" y="860" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Orders</text>
+<text x="215" y="860" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Reader ID, rented items, fees and dates</text>
+<text x="60" y="896" font-size="20" fill="#193b32" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">GridFS</text>
+<text x="215" y="896" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Cover files and their binary chunks</text>
+<rect x="755" y="150" width="309" height="184" rx="16" fill="white" stroke="#cedad2" stroke-width="1.5"/>
+<path d="M1 4q8 -1 15 4 7 -5 15 -4v23q-8 -1 -15 3 -7 -4 -15 -3z M16 8v22" transform="translate(778 172)" stroke="#123d2a" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<text x="824" y="198" font-size="27" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">The reader</text>
+<text x="779" y="240" font-size="21" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Uses the browser to</text>
+<text x="779" y="270" font-size="21" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">browse, sign in and</text>
+<text x="779" y="300" font-size="21" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">confirm a rental.</text>
+<path d="M745 244 L704 244" stroke="#123d2a" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#123d2a" transform="translate(704,244) rotate(180)"/>
+<rect x="755" y="418" width="309" height="196" rx="16" fill="#fff0de" stroke="#cedad2" stroke-width="1.5"/>
+<path d="M1 5h30v22H1z M1 6l15 12L31 6" transform="translate(778 440)" stroke="#97421f" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<text x="824" y="466" font-size="27" fill="#97421f" font-weight="700" font-family="Georgia,serif" text-anchor="start">Email</text>
+<text x="779" y="505" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">After the order is saved,</text>
+<text x="779" y="533" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Nodemailer sends the</text>
+<text x="779" y="561" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">receipt through an</text>
+<text x="779" y="589" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">SMTP mail server.</text>
+<path d="M704 515 L745 515" stroke="#97421f" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#97421f" transform="translate(745,515) rotate(0)"/>
+<path d="M910 408 L910 344" stroke="#97421f" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#97421f" transform="translate(910,344) rotate(-90)"/>
+<text x="930" y="383" font-size="18" fill="#97421f" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Receipt</text>
+<rect x="755" y="698" width="309" height="226" rx="16" fill="#eaf2f6" stroke="#cedad2" stroke-width="1.5"/>
+<path d="M2 4h6v24H2z M11 4h6v24h-6z M20 6l6 -2 6 22 -6 2z" transform="translate(778 720)" stroke="#245775" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<text x="824" y="746" font-size="27" fill="#245775" font-weight="700" font-family="Georgia,serif" text-anchor="start">Seed script</text>
+<text x="779" y="787" font-size="20" fill="#245775" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Run during setup</text>
+<text x="779" y="823" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">20 books and local covers</text>
+<text x="779" y="855" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Multer accepts uploads.</text>
+<text x="779" y="887" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Sharp checks the images.</text>
+<path d="M745 815 L704 815" stroke="#245775" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#245775" transform="translate(704,815) rotate(180)"/>
+</svg>

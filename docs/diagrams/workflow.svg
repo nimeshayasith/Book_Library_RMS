@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1270" viewBox="0 0 1100 1270" role="img" aria-labelledby="title desc">
+<title id="title">Leaf Library rental workflow</title>
+<desc id="desc">Eight steps from catalog browsing through guest cart, login, merge, checkout transaction, email and confirmation.</desc>
+<rect x="1" y="1" width="1098" height="1268" rx="20" fill="#faf8f3" stroke="#e6e5dc" stroke-width="1.5"/>
+<path d="M1 4q8 -1 15 4 7 -5 15 -4v23q-8 -1 -15 3 -7 -4 -15 -3z M16 8v22" transform="translate(38 32)" stroke="#123d2a" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<text x="86" y="57" font-size="18" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">LEAF LIBRARY     /     02     RENTAL WORKFLOW</text>
+<text x="36" y="114" font-size="42" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">From a guest cart to a saved rental</text>
+<text x="37" y="155" font-size="22" fill="#526861" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Two hardcovers and one paperback   ·   LKR 100 per copy   ·   14 days</text>
+<rect x="100" y="186" width="964" height="108" rx="16" fill="white" stroke="#cedad2" stroke-width="1.5"/>
+<circle cx="56" cy="240" r="24" fill="#123d2a"/>
+<text x="56" y="248" font-size="23" fill="white" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">1</text>
+<path d="M56 269 L56 331" stroke="#526861" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#526861" transform="translate(56,331) rotate(90)"/>
+<text x="124" y="222" font-size="25" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">Browse and select a format</text>
+<text x="1039" y="220" font-size="17" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="end">BROWSER  →  API</text>
+<text x="124" y="253" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">React asks for books and covers. The reader selects a format with enough stock.</text>
+<text x="124" y="279" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">The catalog shows availability for that format.</text>
+<rect x="100" y="312" width="964" height="108" rx="16" fill="white" stroke="#cedad2" stroke-width="1.5"/>
+<circle cx="56" cy="366" r="24" fill="#123d2a"/>
+<text x="56" y="374" font-size="23" fill="white" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">2</text>
+<path d="M56 395 L56 457" stroke="#526861" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#526861" transform="translate(56,457) rotate(90)"/>
+<text x="124" y="348" font-size="25" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">Add three copies as a guest</text>
+<text x="1039" y="346" font-size="17" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="end">BROWSER</text>
+<text x="124" y="379" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">The browser saves the book IDs, formats and quantities in localStorage.</text>
+<text x="124" y="405" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Refreshing the page keeps the cart. Stock stays unchanged.</text>
+<rect x="100" y="438" width="964" height="108" rx="16" fill="white" stroke="#cedad2" stroke-width="1.5"/>
+<circle cx="56" cy="492" r="24" fill="#123d2a"/>
+<text x="56" y="500" font-size="23" fill="white" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">3</text>
+<path d="M56 521 L56 583" stroke="#526861" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#526861" transform="translate(56,583) rotate(90)"/>
+<text x="124" y="474" font-size="25" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">Sign in or register</text>
+<text x="1039" y="472" font-size="17" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="end">API  ↔  USERS</text>
+<text x="124" y="505" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Express checks the login or creates an account, then sets a session cookie.</text>
+<text x="124" y="531" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">The browser includes this cookie on later requests.</text>
+<rect x="100" y="564" width="964" height="108" rx="16" fill="white" stroke="#cedad2" stroke-width="1.5"/>
+<circle cx="56" cy="618" r="24" fill="#123d2a"/>
+<text x="56" y="626" font-size="23" fill="white" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">4</text>
+<path d="M56 647 L56 709" stroke="#526861" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#526861" transform="translate(56,709) rotate(90)"/>
+<text x="124" y="600" font-size="25" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">Merge and save the cart</text>
+<text x="1039" y="598" font-size="17" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="end">GET  +  PUT   /api/cart</text>
+<text x="124" y="631" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">React combines lines by book ID and format. Express checks the quantities.</text>
+<text x="124" y="657" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Only a successful save clears the guest cart. Otherwise, edit the lines and retry.</text>
+<rect x="100" y="690" width="964" height="108" rx="16" fill="white" stroke="#cedad2" stroke-width="1.5"/>
+<circle cx="56" cy="744" r="24" fill="#123d2a"/>
+<text x="56" y="752" font-size="23" fill="white" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">5</text>
+<path d="M56 773 L56 835" stroke="#526861" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#526861" transform="translate(56,835) rotate(90)"/>
+<text x="124" y="726" font-size="25" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">Review the rental</text>
+<text x="1039" y="724" font-size="17" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="end">POST   /api/orders</text>
+<text x="124" y="757" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">The reader checks the account, three copies, LKR 300 total and estimated dates.</text>
+<text x="124" y="783" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Confirm rental sends an empty JSON object. The server reads the saved cart.</text>
+<rect x="100" y="816" width="964" height="108" rx="16" fill="#eaf2f6" stroke="#cedad2" stroke-width="1.5"/>
+<circle cx="56" cy="870" r="24" fill="#245775"/>
+<text x="56" y="878" font-size="23" fill="white" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">6</text>
+<path d="M56 899 L56 961" stroke="#526861" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#526861" transform="translate(56,961) rotate(90)"/>
+<text x="124" y="852" font-size="25" fill="#245775" font-weight="700" font-family="Georgia,serif" text-anchor="start">Save all changes together</text>
+<text x="1039" y="850" font-size="17" fill="#245775" font-weight="700" font-family="Arial,sans-serif" text-anchor="end">TRANSACTION</text>
+<text x="124" y="883" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">MongoDB checks each format, reduces stock, saves the order and clears the cart.</text>
+<text x="124" y="909" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">If any line fails, all changes roll back. Edit the cart to continue.</text>
+<rect x="100" y="942" width="964" height="108" rx="16" fill="#fff0de" stroke="#cedad2" stroke-width="1.5"/>
+<circle cx="56" cy="996" r="24" fill="#97421f"/>
+<text x="56" y="1004" font-size="23" fill="white" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">7</text>
+<path d="M56 1025 L56 1087" stroke="#526861" stroke-width="3"/>
+<path d="M -11 -7 L 1 0 -11 7 Z" fill="#526861" transform="translate(56,1087) rotate(90)"/>
+<text x="124" y="978" font-size="25" fill="#97421f" font-weight="700" font-family="Georgia,serif" text-anchor="start">Send the receipt</text>
+<text x="1039" y="976" font-size="17" fill="#97421f" font-weight="700" font-family="Arial,sans-serif" text-anchor="end">SMTP</text>
+<text x="124" y="1009" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">After the transaction succeeds, Nodemailer sends the saved order details.</text>
+<text x="124" y="1035" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">If sending fails, the rental still stands. Do not place the order again.</text>
+<rect x="100" y="1068" width="964" height="108" rx="16" fill="#eaf2e9" stroke="#cedad2" stroke-width="1.5"/>
+<circle cx="56" cy="1122" r="24" fill="#123d2a"/>
+<text x="56" y="1130" font-size="23" fill="white" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle">8</text>
+<text x="124" y="1104" font-size="25" fill="#123d2a" font-weight="700" font-family="Georgia,serif" text-anchor="start">Open the confirmation</text>
+<text x="1039" y="1102" font-size="17" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="end">GET   /api/orders/:id</text>
+<text x="124" y="1135" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">The API returns the order ID. React loads the saved order for its owner.</text>
+<text x="124" y="1161" font-size="20" fill="#334b44" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">Refreshing the confirmation page reads the same order without renting again.</text>
+<text x="100" y="1228" font-size="21" fill="#123d2a" font-weight="700" font-family="Arial,sans-serif" text-anchor="start">Final state</text>
+<text x="224" y="1228" font-size="21" fill="#123d2a" font-weight="400" font-family="Arial,sans-serif" text-anchor="start">One order    /    Three rented copies    /    LKR 300    /    Empty cart</text>
+</svg>

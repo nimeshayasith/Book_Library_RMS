@@ -6,13 +6,72 @@ Leaf Library is a book rental app built with MongoDB, Express, React and Node.js
 
 **Each copy costs LKR 100 for 14 days.** Checkout is a simulation. The app collects no payment details. All dates use Sri Lanka time (`Asia/Colombo`).
 
-[Run locally](#run-locally) · [Screenshot walkthrough](#screenshot-walkthrough) · [How it works](#how-it-works) · [API](#api) · [Tests](#tests) · [Troubleshooting](#troubleshooting)
+[Run locally](#run-locally) · [Architecture](#system-architecture) · [Rental workflow](#complete-rental-workflow) · [Learn the backend](#learn-the-backend-step-by-step) · [Screenshots](#screenshot-walkthrough) · [API](#api) · [Tests](#tests) · [Troubleshooting](#troubleshooting)
+
+**New to backend development?** Start with the [architecture diagram](#system-architecture). Then [write your first book API](docs/first-api.md) or [run the complete app](#run-locally) and watch a request travel from React to MongoDB.
 
 ![Leaf Library catalog showing the search box, three filters and the first five illustrated book covers](docs/screenshots/catalog.png)
 
+## System architecture
+
+When you click **View details**, the browser needs a title, a cover and the number of available copies. React draws the page. The backend looks up the book and sends those facts back. The same backend serves every reader, so it also decides who can rent the last copy.
+
+![Leaf Library architecture. The React browser calls Express through Vite. Express reads and writes MongoDB, streams GridFS covers and sends receipts through SMTP. A separate seed script loads books and covers.](docs/diagrams/architecture.png)
+
+[Open the full-size architecture image](docs/diagrams/architecture.png) · [Editable SVG](docs/diagrams/architecture.svg)
+
+### Read the diagram from the browser down
+
+| Part | What it means | What it does here |
+| --- | --- | --- |
+| **Frontend** | The code running in the reader’s browser | [React](client/src/main.jsx) displays seven pages. React Router chooses a page from the address, such as `/cart`. |
+| **Request and response** | A question sent to the server and the answer it returns | [The HTTP client](client/src/api/request.js) calls `fetch`. In development, [Vite](client/vite.config.js) forwards `/api` requests from port 5173 to port 5000. A port identifies which running program should receive the request. |
+| **Backend** | The code that every reader’s browser calls | Node.js runs JavaScript on the server. [Express](server/src/app.js) matches a method and path such as `GET /api/books` to a function called a **route handler**. |
+| **Middleware** | A function that runs before a route handler | Express reads JSON and cookies. On protected routes, [requireUser](server/src/middleware/auth.js) checks the login and either continues or returns `401`. |
+| **Services** | Functions that implement the library’s rules | [Cart validation](server/src/services/cart.js) checks quantities. [Checkout](server/src/services/checkout.js) checks stock again, calculates the total and saves the order. |
+| **Database** | Storage shared by all readers that survives a server restart | MongoDB stores records called **documents**. Mongoose lets the server describe and query them using JavaScript. A **schema** defines the fields and rules for each kind of record. |
+| **Email** | A separate delivery step | [Nodemailer](server/src/services/receipt.js) submits the saved receipt to a mail server using SMTP, the protocol for sending email. |
+
+### Where the data lives
+
+Each MongoDB document has an `_id`. A field such as `bookId` stores that identifier so another record can point to the same book. A **collection** groups documents of the same kind.
+
+| Location | Contents | Why it lives there |
+| --- | --- | --- |
+| Browser `localStorage` | Guest cart ID plus book IDs, formats and quantities | A guest can refresh the page before signing in. A different device has its own storage. |
+| Browser cookie `session` | A signed token that identifies the account for one hour | The browser sends it automatically. The app can restore a session without saving a password in React. |
+| [users](server/src/models/User.js) | Name, normalized email, password hash, saved cart and last merged guest cart ID | A signed-in reader can retrieve the cart on another device. |
+| [books](server/src/models/Book.js) | Title, author, description, category, cover ID and a list of formats with stock | A single title can have zero paperbacks and two hardcovers. |
+| [GridFS](server/src/services/covers.js) | File information in `covers.files` and the image bytes in `covers.chunks` | A book’s `coverFileId` identifies the image that Express streams to the browser. |
+| [orders](server/src/models/Order.js) | Reader ID, book IDs, titles, formats, quantities, fees, dates and email status | Each order keeps the title and price agreed at checkout, even if the catalog changes later. |
+
+**Two paths into the database.** During setup the [seed script](server/seed/seed.js) loads books and cover files. During normal use the Express API handles requests. The browser never needs the MongoDB password, signing secret or email credentials. Those settings stay in `server/.env`.
+
+## Complete rental workflow
+
+The example uses the same books as the screenshots. Start with a fresh catalog and an empty account. A guest rents two hardcover copies of *A River of Stars* and one paperback of *After the Rain*.
+
+![Eight rental steps from choosing a format and saving the guest cart to signing in, merging, checking out, committing the order, sending email and loading the confirmation.](docs/diagrams/workflow.png)
+
+[Open the full-size workflow image](docs/diagrams/workflow.png) · [Editable SVG](docs/diagrams/workflow.svg)
+
+### What changes when the reader confirms?
+
+| Data | Before confirmation | After a successful rental |
+| --- | --- | --- |
+| *A River of Stars* · Hardcover | 2 available | 0 available |
+| *A River of Stars* · Paperback | 0 available | 0 available, unchanged |
+| *After the Rain* · Paperback | 4 available | 3 available |
+| Signed-in cart | 2 titles, 3 copies | Empty |
+| New order | None | 1 order for **LKR 300**, due 14 days later |
+
+**Why checkout needs a transaction.** Imagine that only one paperback remains and another reader rents it while you are reviewing your cart. The server may already have subtracted the two hardcovers when it discovers the shortage. A transaction groups these writes so MongoDB can undo them together. This is called a **rollback**. You keep your cart, no order is created and the app shows which line to edit.
+
+**Why email comes later.** Once the database commits, the order is permanent. If the mail provider is unavailable, the confirmation still shows your order ID. Refreshing that page reads the order again and leaves stock unchanged.
+
 ## Run locally
 
-Use the repository root, the folder containing `client/` and `server/`, for all shell commands. The examples use PowerShell. If you downloaded the ZIP, extract it first.
+Run the commands in this section from the repository root, the folder containing `client/` and `server/`. The examples use PowerShell. If you downloaded the ZIP, extract it first.
 
 | Requirement | What you need |
 | --- | --- |
@@ -92,6 +151,105 @@ Run each command in a **separate terminal** and leave both running.
 
 Open the React client to start browsing. Vite forwards requests beginning with `/api` to Express. You can create your own account when you reach checkout.
 
+## Learn the backend step by step
+
+If this is your first backend, start by observing one request. Then follow the files below in the order you would write them. For a hands-on exercise, [build a small book API from an empty folder](docs/first-api.md). That exercise uses a separate port and sample data so you can experiment without changing this project.
+
+### Watch one request travel through the app
+
+A web **API** is a set of operations the frontend can ask the backend to perform. Each operation has a method and an address. In this project, `GET` reads data, `PUT` replaces the saved cart and `POST` requests an action such as creating an order.
+
+1. Start the app using [Run locally](#run-locally). Open the catalog in Edge or Chrome. Press **F12**, select **Network**, then **Fetch/XHR**.
+2. Type `river` in the search box. Select the last request whose name starts with `books?`. Under **Headers**, find the request method, URL and response status. `GET` asks for data and `200` means the request succeeded.
+3. Open **Response**. You are looking at **JSON**, a text format that carries named values, lists and objects. Expand `items[0]`, the first matching book. Compare its `title` and `formats` with what React shows.
+4. Select **Paperback** and **Available**. With fresh seed data you should get `items: []` and `total: 0`. The empty list means the query worked and found no matching copy.
+5. Switch to **Hardcover**. The title returns. Open **View details**. The address `/books/<id>` selects a React page, while `/api/books/<id>` asks Express for that book’s data.
+
+You can repeat the search in PowerShell without opening React. These commands only read the catalog.
+
+```powershell
+$api = 'http://127.0.0.1:5000/api'
+$result = Invoke-RestMethod "$api/books?search=river&format=Hardcover&availability=available"
+$result.total
+$result.items[0].title
+$result.items[0].formats | Format-Table
+```
+
+On fresh data the result is one matching title. Both formats still appear in the book record because the filter selects **titles**. The selected format tells the card which stock count to display.
+
+### Build the full project in this order
+
+Each step has a small check. Get that check working before moving to the next step. The source links open the exact implementation.
+
+#### 1. Start Express and connect MongoDB
+
+[server.js](server/src/server.js) reads configuration, checks it, opens the database connection and starts listening. [app.js](server/src/app.js) creates the Express app, registers middleware, attaches the routes and handles unknown requests. Keeping these jobs separate lets tests call the app with a disposable database.
+
+**Try it.** Open [the session endpoint](http://localhost:5173/api/auth/session) in a private window. A new visitor should see `{"user":null}`. The browser reached Express without needing an account.
+
+#### 2. Create accounts and restore a login
+
+Start with the [User schema](server/src/models/User.js), then read [the account routes](server/src/routes/auth.js) and [session middleware](server/src/middleware/auth.js). Registration trims and lowercases the email. A unique database index prevents two accounts using the same address. bcrypt creates a one-way hash of the password, a value that lets the server check a password without storing the original text. Login checks a typed password against that hash.
+
+The server signs a JSON Web Token (JWT) containing the user ID and an expiry. The browser stores it in an HTTP-only cookie. Browser JavaScript cannot read that cookie. SameSite=Lax limits when the browser sends it across sites, and the Secure flag is enabled for HTTPS origins. On each protected request the server verifies the signature, checks expiry and loads the user. Logout clears the cookie.
+
+**Try it.** Refresh after signing in. The header should still show **Log out**. After logging out, [the protected cart endpoint](http://localhost:5173/api/cart) should return `401`. This is expected for a guest.
+
+#### 3. Load the catalog and serve covers
+
+Read the [Book schema](server/src/models/Book.js) and [sample books](server/seed/books.js). One book contains a list of formats. Each list entry pairs a format with its own number of available copies.
+
+The [seed command](server/seed/run.js) uses [a private upload handler](server/seed/seed.js). Supertest submits each original JPEG cover from [the seed folder](server/seed/covers/) as a form file. The private handler accepts one JPEG or PNG up to 512 KiB. Multer receives the file, Sharp checks it can be decoded, and GridFS stores it. Once the upload finishes, the script saves the file ID on the book. The public API only exposes the download route.
+
+**Try it.** Run the seed command twice. The second run should add zero books. Open the catalog, inspect the **Img** requests in the Network tab and look for `/api/covers/` followed by a file ID.
+
+#### 4. Combine filters and split results into pages
+
+Compare [Catalog.jsx](client/src/pages/Catalog.jsx) with [buildBookFilter](server/src/routes/catalog.js). React keeps filters in the URL. Express searches the title, author **or** description, then applies every selected filter. MongoDB’s `$elemMatch` makes the format and available count refer to the same entry.
+
+For page 2 with a limit of 10, the server skips `(2 - 1) × 10 = 10` titles. It sorts by title and then ID for a consistent order. The total counts every matching title before pagination.
+
+**Try it.** Open page 2, then change the category. The catalog should return to page 1. Refresh to check that the category remains selected.
+
+#### 5. Save and merge the cart
+
+[BookDetails.jsx](client/src/pages/BookDetails.jsx) adds the selected format. [CartContext.jsx](client/src/context/CartContext.jsx) decides where to save it. Before login, look under **Application → Local Storage → http://localhost:5173** for `leaf.guestCart`. After login the client reads the account cart with `GET /api/cart`.
+
+The [merge helper](client/src/context/cartLines.js) uses a JavaScript `Map` to group lines by book ID **and** format. One saved paperback plus two guest paperbacks and one guest hardcover become three paperbacks and one hardcover, if stock allows. React sends the complete result with `PUT /api/cart`.
+
+The [cart route](server/src/routes/cart.js) calls [the cart service](server/src/services/cart.js) to combine duplicates, reject invalid quantities and check stock. A successful save records the guest cart ID and clears local guest data. That ID helps the client recognize a completed merge if the response was lost.
+
+**Try it.** Add a book as a guest, refresh, then sign in. The cart should survive both steps. Logging out should hide the account cart. If a combined quantity exceeds stock, edit it before checkout.
+
+#### 6. Confirm the rental and check the result
+
+Open **Network** before confirming the rental in the [screenshot walkthrough](#screenshot-walkthrough). Look for the following requests in order. In an address, `:id` stands for the saved order’s actual identifier.
+
+| Request | What to look for |
+| --- | --- |
+| `GET /api/orders/preview` | Estimated rental and due dates |
+| `POST /api/orders` | The submitted body is `{}`. The server gets the account from the cookie and reads its saved cart. A successful response has status `201` and a new `_id`. |
+| `GET /api/orders/:id` | The confirmation loads the saved order. Refreshing repeats this read. |
+
+Follow [the transaction and email code](#follow-a-checkout-through-the-backend) for the exact sequence. [Rental.jsx](client/src/pages/Rental.jsx) displays the result. The server allows only the order owner to read it.
+
+**Try it.** Compare the cart, remaining stock and receipt with [the before-and-after table](#what-changes-when-the-reader-confirms). For the local database, connect in a second terminal with the command below. The queries only read data. Use them on your own development database.
+
+```powershell
+mongosh 'mongodb://127.0.0.1:27018/leaf?replicaSet=leafRS&directConnection=true'
+```
+
+At the `mongosh` prompt, run these three queries. Replace the placeholder in the last query with the ID shown on your confirmation.
+
+```js
+db.books.findOne({ title: "A River of Stars" }, { _id: 0, formats: 1 })
+db.books.findOne({ title: "After the Rain" }, { _id: 0, formats: 1 })
+db.orders.findOne({ _id: ObjectId("PASTE_ORDER_ID_HERE") },
+  { items: 1, totalFee: 1, orderDate: 1, dueDate: 1, emailStatus: 1 })
+```
+
+MongoDB stores dates as instants. The shell may display UTC, while the app formats them in Sri Lanka time. The order keeps the original title and unit fee for each line. An email status of `accepted` means the mail server accepted the message, `failed` means sending was unsuccessful or unconfigured, and `unknown` means there is no recorded outcome yet.
+
 ## Screenshot walkthrough
 
 These screenshots follow one rental in a disposable database. The sample account and order ID belong to that run. Use your own account to repeat the steps.
@@ -128,7 +286,7 @@ Refresh the confirmation page while signed in. The order ID, items, dates and to
 
 ![Saved rental confirmation showing a 14 December rental, 28 December due date, an empty cart and mail server acceptance](docs/screenshots/confirmation.png)
 
-The screenshot shows acceptance by a **local SMTP test receiver**. Inbox delivery was not tested. If email fails, the rental remains valid. Do not place the order again to request a receipt.
+The screenshot shows acceptance by a **local SMTP test receiver**. A separate [Gmail test](#verification-results) confirmed inbox delivery. If email fails, the rental remains valid. Do not place the order again to request a receipt.
 
 ### Mobile views
 
@@ -136,9 +294,9 @@ The screenshot shows acceptance by a **local SMTP test receiver**. Inbox deliver
 | --- | --- | --- |
 | ![Two-column catalog with stacked filters on a phone](docs/screenshots/mobile-catalog.png) | ![Phone cart showing quantity controls and total](docs/screenshots/mobile-cart.png) | ![Phone confirmation with the saved order ID and due date](docs/screenshots/mobile-confirmation.png) |
 
-## How it works
+## Source and tests
 
-The [React client](client/src/) uses React Router for seven views and plain CSS for desktop, tablet and phone layouts. The [Express server](server/src/server.js) connects to MongoDB before listening. The following table maps the six assignment requirements to the source code and tests.
+Use this table to find the implementation and test for each assignment requirement.
 
 | Requirement | Implementation | Verification |
 | --- | --- | --- |
@@ -148,12 +306,6 @@ The [React client](client/src/) uses React Router for seven views and plain CSS 
 | Rental cart | The [cart page](client/src/pages/Cart.jsx) supports quantity changes and removal. The [cart API](server/src/routes/cart.js) validates and saves each reader’s items. | [Cart tests](server/tests/cart.test.js) |
 | Checkout and rental orders | The [checkout service](server/src/services/checkout.js) saves the reader, books, formats, quantities, total and dates in an [order](server/src/models/Order.js). | [Order tests](server/tests/orders.test.js) |
 | Confirmation email | [Nodemailer](server/src/services/receipt.js) sends the account email a receipt with the order ID, titles, formats, quantities, total, rental date and due date. | [Receipt and SMTP failure tests](server/tests/orders.test.js) |
-
-**Cover storage.** The project includes 20 fictional titles and original geometric covers. A seed-only Multer handler accepts one JPEG or PNG up to 512 KiB, Sharp validates it and GridFS stores it. The app streams images from MongoDB.
-
-**Accounts.** Registration stores a bcrypt password hash. Login sets a one-hour JWT in an HTTP-only, SameSite=Lax cookie. The cookie uses Secure when the configured client origin is HTTPS. Only the account that created an order can retrieve it.
-
-**Cart merging.** Guests keep book IDs, formats and quantities in localStorage. Signed-in readers keep their carts in MongoDB. The [merge helper](client/src/context/cartLines.js) groups entries by book ID and format. For example, one saved paperback plus two guest paperbacks and one guest hardcover become three paperbacks and one hardcover, subject to stock. A successful save clears guest storage. A failed merge leaves the proposed cart editable and blocks checkout.
 
 ### Follow a checkout through the backend
 
@@ -229,13 +381,20 @@ Run these commands from the repository root.
 
 The API tests and isolated cart check use disposable MongoDB replica sets. They do not use the application database. The first run can download over 900 MB on Windows. To reuse an installed MongoDB binary, run `$env:MONGOMS_SYSTEM_BINARY = (Get-Command mongod).Source` before testing. For request checks without a database, run `npm test --prefix server -- tests/requests.test.js`.
 
-### Verified on 14 December 2026
+### Verification results
+
+**14 December 2026**
 
 - Both clean installs and the client production build passed. The [isolated test setup](server/tests/database.js) used MongoDB 8.3.16. Two seed runs added 20 titles and then zero.
 - **20 automated tests passed** after the backend review, including checks for malformed session and guest cart IDs, missing token expiry and separate stock counts for two formats of one title.
 - Edge passed catalog checks at 1366, 820 and 375 pixels, plus cart and checkout checks at 1366 and 375 pixels. Tests included keyboard focus, long titles, a lost merge response and an unavailable second book.
 - A clean-copy demo on ports 5001 and 5174 saved one LKR 200 rental for two hardcovers. The separate screenshot walkthrough saved a three-copy LKR 300 rental. A local SMTP receiver accepted one matching receipt in each run.
-- External SMTP and inbox delivery remain unverified. To check them, configure an approved sender and test inbox, restart the API, rent a book and compare the received email with the saved confirmation.
+
+**15 December 2026**
+
+All nine requests in the [first API exercise](docs/first-api.md) returned the expected results. The database example used a freshly seeded disposable replica set. The catalog contained 20 titles, including 12 with an available paperback.
+
+Gmail's SMTP server accepted one Nodemailer receipt for a three-copy, LKR 300 test rental in a disposable database. The recipient confirmed that the email arrived in their inbox. The receipt listed both titles, formats, quantities, the order ID, the rental date and the 29 December due date.
 
 ## Troubleshooting
 
