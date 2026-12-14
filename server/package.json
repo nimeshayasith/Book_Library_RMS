@@ -1,0 +1,27 @@
+{
+  "name": "leaf-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node seed/run.js",
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.4"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^12.0.0",
+    "multer": "^2.5.0",
+    "playwright-core": "^1.56.1",
+    "sharp": "^0.35.6",
+    "supertest": "^7.1.4",
+    "vitest": "^4.0.0"
+  }
+}

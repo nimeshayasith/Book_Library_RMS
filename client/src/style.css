@@ -1,0 +1,61 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #faf8f3; color: #1c1c1c; font: 1rem/1.5 system-ui, sans-serif }
+a, h1 { color: #123d2a }
+header, .brand { display: flex; align-items: center; gap: 10px }
+header { justify-content: space-between; background: white; padding: 16px max(16px, (100% - 1280px)/2); border-bottom: 1px solid #e5e2da }
+.brand { text-decoration: none; font: bold clamp(20px, 4vw, 26px) Georgia, serif }
+main { width: min(1280px, 100% - 32px); margin: 36px auto 60px }
+section { max-width: 440px; margin: 8vh auto; padding: clamp(20px, 5vw, 40px); background: white; border: 1px solid #e5e2da; border-radius: 12px; overflow-wrap: anywhere }
+h1 { font: bold 2rem Georgia, serif; margin: 0 0 24px }
+form { display: grid; gap: 18px }
+label { font-weight: 600 }
+input, button { padding: 11px 14px; font: inherit; border-radius: 6px }
+input { display: block; width: 100%; border: 1px solid #888; margin-top: 6px; font-weight: 400 }
+button { background: #123d2a; color: white; cursor: pointer; border: none; font-weight: 600 }
+button:hover { background: #22583f }
+button:disabled { opacity: .7; cursor: wait }
+:focus-visible { outline: 3px solid #997023; outline-offset: 3px }
+p, small { color: #626262; margin-bottom: 0 }
+[role=alert] { color: #9a2424 }
+.login { font-weight: 600; text-decoration: none }
+header { border-top: 4px solid #123d2a }
+main > h1 { font-size: clamp(32px, 4vw, 44px) }
+.filters { display: grid; grid-template-columns: 2.5fr repeat(3, 1fr); gap: 12px }
+.filters input, select { margin: 0; min-width: 0; background: white; color: inherit; border: 1px solid #c8c9c1; border-radius: 6px; padding: 12px; font: inherit }
+.results, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+.results { margin: 20px 0; font-size: .95rem }
+.results p, .card p { margin: 0 }
+.clear { background: transparent; color: #123d2a; text-decoration: underline; padding: 0 }
+.clear:hover { background: transparent; color: #387859 }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 24px }
+.card { display: flex; flex-direction: column; font-size: .94rem; overflow-wrap: anywhere }
+article img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; box-shadow: 0 4px 10px #2722141c }
+.card h2 { font: bold 1.34rem/1.2 Georgia, serif; margin: 16px 0 4px }
+.availability { margin: auto 0 12px; padding-top: 12px; font-size: .88rem }
+.availability strong { font-weight: 600 }
+.available { color: #17623a }
+.empty { color: #993b25 }
+.outline { border: 1px solid #123d2a; padding: 9px 4px; border-radius: 6px; text-decoration: none; text-align: center; font-weight: 600 }
+.outline:hover { color: white; background: #123d2a }
+nav { justify-content: center; margin-top: 36px }
+button:disabled { cursor: not-allowed; opacity: .55 }
+.detail { display: grid; grid-template-columns: minmax(200px, 360px) 1fr; gap: 6%; margin: 36px auto; max-width: 960px }
+.detail h1 { margin: 10px 0; font-size: clamp(32px, 4vw, 48px) }
+.detail p { font-size: 1.1rem; margin: 0 0 22px }
+.detail select { display: block; margin: 8px 0 16px; width: 100%; max-width: 260px }
+@media (max-width: 1050px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .filters { grid-template-columns: repeat(3, 1fr) }
+  .filters input { grid-column: 1 / -1 }
+}
+@media (max-width: 650px) {
+  main { margin-top: 24px }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  .filters select { padding: 10px 5px; font-size: .9rem }
+  .filters select:last-child { grid-column: 1 / -1 }
+  .card h2 { font-size: 1.15rem }
+  .detail { display: block; margin-top: 24px }
+  .detail img { display: block; width: min(70%, 270px); margin: 0 auto 24px }
+  nav { gap: 8px; font-size: .9rem }
+}
